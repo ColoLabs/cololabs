@@ -3,9 +3,6 @@
 Read [publishing.md](publishing.md). Articles, pages, themes and configuration
 changes use the same preview PR flow. Work in cololabs-preview with credentials
 scoped only to that repository. Do not use the owner's credentials.
-After the organization transfer, use `ColoLabs/cololabs-preview` in `gh --repo`
-arguments and update the preview remote URL. Credentials must also authorize the
-organization-owned preview repo. See [the transfer checklist](organization-transfer.md).
 
 1. With a clean tree, switch to main and pull `preview main` with `--ff-only`.
 2. Create a descriptive branch with `git switch -c BRANCH`. No name prefix is required.
@@ -15,7 +12,7 @@ organization-owned preview repo. See [the transfer checklist](organization-trans
    and run `python3 scripts/check_build.py output preview`. For localhost rendering,
    prefix the build with `PREVIEW_SITEURL=http://localhost:8000`.
 5. Commit the intended files, push with `git push -u preview HEAD`, and open a PR:
-   `gh pr create --repo hjlarrea/cololabs-preview --base main --fill`.
+   `gh pr create --repo ColoLabs/cololabs-preview --base main --fill`.
 6. Wait for deployment, check the banner and /preview.json identify your change,
    and report the PR URL, preview URL, commit SHA and any review concerns.
 7. Apply feedback on the same branch and push updates; the PR preview rebuilds.

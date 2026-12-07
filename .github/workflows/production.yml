@@ -15,7 +15,7 @@ concurrency:
 jobs:
   build:
     if: >-
-      (github.repository == 'hjlarrea/cololabs' || github.repository == 'ColoLabs/cololabs') &&
+      github.repository == 'ColoLabs/cololabs' &&
       github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     steps:

@@ -1,5 +1,8 @@
 # Transfer the repositories to ColoLabs
 
+This is the historical checklist for the transfer completed in December 2026.
+For current publishing instructions, see [Preview, merge, release](publishing.md).
+
 The deployment workflows accept both exact repository locations during migration:
 
 | Purpose | Before | After |
