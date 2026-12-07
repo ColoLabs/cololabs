@@ -3,6 +3,9 @@
 Read [publishing.md](publishing.md). Articles, pages, themes and configuration
 changes use the same preview PR flow. Work in cololabs-preview with credentials
 scoped only to that repository. Do not use the owner's credentials.
+After the organization transfer, use `ColoLabs/cololabs-preview` in `gh --repo`
+arguments and update the preview remote URL. Credentials must also authorize the
+organization-owned preview repo. See [the transfer checklist](organization-transfer.md).
 
 1. With a clean tree, switch to main and pull `preview main` with `--ff-only`.
 2. Create a descriptive branch with `git switch -c BRANCH`. No name prefix is required.
