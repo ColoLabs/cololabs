@@ -6,6 +6,10 @@ This repository contains the source for the ColoLabs website. It is a [Pelican](
 
 ## Preview and publish
 
+The repositories are being transferred from `hjlarrea` to `ColoLabs`. Deployment
+supports both owners during the move. Follow the [organization transfer checklist](docs/organization-transfer.md)
+for DNS, permissions and local remote updates. Repository links below redirect after transfer.
+
 1. Create a branch and PR in [cololabs-preview](https://github.com/hjlarrea/cololabs-preview).
 2. Every PR opening/update builds [the shared preview](https://preview.cololabs.com.ar), with no branch-name restrictions.
 3. Review and merge into preview main in GitHub.

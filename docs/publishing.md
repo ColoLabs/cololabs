@@ -1,5 +1,9 @@
 # Preview, merge, release
 
+The repository examples below use the current owner, `hjlarrea`. After transfer,
+use `ColoLabs` instead in clone URLs, remote URLs and `gh --repo` arguments. The
+branch/PR/release flow stays the same. See [organization transfer](organization-transfer.md).
+
 Articles, themes, pages and configuration changes all follow the same process:
 
 1. Create a branch and open a PR in **hjlarrea/cololabs-preview**.
@@ -136,8 +140,9 @@ same release commands. Updating source alone does not release until the producti
 ## Repository configuration
 
 Both Pages sites use **GitHub Actions** as publishing source. The production
-workflow runs only in hjlarrea/cololabs on main; the preview workflow only in
-hjlarrea/cololabs-preview. Identical source can therefore live in both repos.
+workflow runs only in the production repository on main; the preview workflow only
+in the preview repository. Both allow the owners hjlarrea and ColoLabs during
+the transfer. Identical source can therefore live in both repos.
 
 - Production main accepts the owner's direct release pushes. PR/check prerequisites
   are applied in preview, not duplicated on production. Force pushes and deletion
@@ -147,6 +152,7 @@ hjlarrea/cololabs-preview. Identical source can therefore live in both repos.
 - Pages custom domains remain cololabs.com.ar and preview.cololabs.com.ar respectively.
 - Cloudflare's preview CNAME targets hjlarrea.github.io, **DNS only**. This hostname
   routes to the preview repository using GitHub's configured custom domain.
+  After transfer, change that target to cololabs.github.io as described in the checklist.
 - Enable Enforce HTTPS once GitHub issues the certificate. If HTTPS is unavailable,
   check Pages DNS/certificate status; don't disable certificate verification.
 - CI builds preview and production output separately, checking domain, feed and
