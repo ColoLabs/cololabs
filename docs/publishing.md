@@ -1,12 +1,8 @@
 # Preview, merge, release
 
-The repository examples below use the current owner, `hjlarrea`. After transfer,
-use `ColoLabs` instead in clone URLs, remote URLs and `gh --repo` arguments. The
-branch/PR/release flow stays the same. See [organization transfer](organization-transfer.md).
-
 Articles, themes, pages and configuration changes all follow the same process:
 
-1. Create a branch and open a PR in **hjlarrea/cololabs-preview**.
+1. Create a branch and open a PR in **ColoLabs/cololabs-preview**.
 2. GitHub Actions builds and publishes https://preview.cololabs.com.ar whenever
    the PR is opened or updated. Branch names are unrestricted.
 3. Review the preview, then merge the PR into preview **main** using GitHub or `gh`.
@@ -25,10 +21,10 @@ fork relationship is unnecessary: Git moves the reviewed commits between remotes
 Use the same checkout for both; its tracking remote is preview.
 
 ```sh
-git clone git@github.com:hjlarrea/cololabs-preview.git
+git clone git@github.com:ColoLabs/cololabs-preview.git
 cd cololabs-preview
 git remote rename origin preview
-git remote add production git@github.com:hjlarrea/cololabs.git
+git remote add production git@github.com:ColoLabs/cololabs.git
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ```
@@ -38,7 +34,7 @@ rename it with `git remote rename origin preview`. If it points to production,
 rename it with `git remote rename origin production` and add preview instead:
 
 ```sh
-git remote add preview git@github.com:hjlarrea/cololabs-preview.git
+git remote add preview git@github.com:ColoLabs/cololabs-preview.git
 ```
 
 Keep main tracking preview, including in a checkout originally cloned from production:
@@ -83,7 +79,7 @@ Commit your intended files and open a PR in preview:
 git add themes/svbhack/  # or the specific content/files you changed
 git commit -m "Improve sidebar"
 git push -u preview HEAD
-gh pr create --repo hjlarrea/cololabs-preview --base main --fill
+gh pr create --repo ColoLabs/cololabs-preview --base main --fill
 ```
 
 You can create the PR through GitHub's UI instead. PR opening, reopening and new
@@ -105,7 +101,7 @@ Merge the reviewed PR into preview **main**. Use **Create a merge commit** (or
 Do not merge directly into production through a separate PR.
 
 ```sh
-gh pr merge PR_NUMBER --repo hjlarrea/cololabs-preview --merge
+gh pr merge PR_NUMBER --repo ColoLabs/cololabs-preview --merge
 ```
 
 You can perform the same action in the UI. Preview main requires successful
@@ -124,7 +120,7 @@ git push production main
 
 **The final push releases everything merged into preview main since the last
 release.** It does not select one PR. It triggers **Deploy production** in
-hjlarrea/cololabs, which builds with production settings, checks the output, and
+ColoLabs/cololabs, which builds with production settings, checks the output, and
 publishes through GitHub Pages. No local build, generated-HTML push, wrapper script,
 or GitHub API command is part of releasing.
 
@@ -140,9 +136,8 @@ same release commands. Updating source alone does not release until the producti
 ## Repository configuration
 
 Both Pages sites use **GitHub Actions** as publishing source. The production
-workflow runs only in the production repository on main; the preview workflow only
-in the preview repository. Both allow the owners hjlarrea and ColoLabs during
-the transfer. Identical source can therefore live in both repos.
+workflow runs on main in ColoLabs/cololabs. The preview workflow runs in
+ColoLabs/cololabs-preview. Both repos use the same source.
 
 - Production main accepts the owner's direct release pushes. PR/check prerequisites
   are applied in preview, not duplicated on production. Force pushes and deletion
@@ -150,9 +145,8 @@ the transfer. Identical source can therefore live in both repos.
 - Preview's github-pages deployment environment allows all refs so any PR can deploy.
 - Production's github-pages deployment environment allows only main.
 - Pages custom domains remain cololabs.com.ar and preview.cololabs.com.ar respectively.
-- Cloudflare's preview CNAME targets hjlarrea.github.io, **DNS only**. This hostname
-  routes to the preview repository using GitHub's configured custom domain.
-  After transfer, change that target to cololabs.github.io as described in the checklist.
+- The preview DNS CNAME should target cololabs.github.io. Check the target in
+  Cloudflare if proxying hides it from public DNS queries.
 - Enable Enforce HTTPS once GitHub issues the certificate. If HTTPS is unavailable,
   check Pages DNS/certificate status; don't disable certificate verification.
 - CI builds preview and production output separately, checking domain, feed and
