@@ -2,10 +2,10 @@ Title: Cuando las expectativas moldean nuestras decisiones
 Date: 2026-11-11 13:20
 Category: Random
 Tags: Expectations,
-Slug: content/articles/decidir-sobre-lo-que-creemos
+Slug: decidir-sobre-lo-que-creemos
 Lang: es
-URL: content/articles/decidir-sobre-lo-que-creemos.html
-Save_as: content/articles/decidir-sobre-lo-que-creemos.html
+URL: decidir-sobre-lo-que-creemos.html
+Save_as: decidir-sobre-lo-que-creemos.html
 Authors: Hernan J. Larrea
 Summary:Las expectativas no solo influyen en nuestras decisiones, sino que también pueden modificar la realidad que intentamos anticipar. A partir de la visita del Papa a Luján, exploramos cómo las percepciones colectivas, la especulación y las decisiones individuales pueden interactuar de formas inesperadas, utilizando los arquetipos del pensamiento sistémico de Peter Senge.
 

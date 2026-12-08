@@ -75,6 +75,12 @@ respectively. Two older Spanish articles keep their published URLs through
 slug and set both `URL` and `Save_as` on the English file to `<slug>-en.html` so
 the Spanish page keeps its original address.
 
+To change a published URL, keep the old address working: set the new `Slug`
+(and `URL`/`Save_as` if used) and add `'old/path.html': 'new-path.html'` to
+`REDIRECTS` in `pelicanconf.py`. `plugins/redirects.py` then writes a stub at
+the old path (meta refresh, canonical to the new URL, `noindex`) using SITEURL.
+GitHub Pages can't send real 301s; for those, add a Cloudflare redirect rule.
+
 Search and social previews come from the article metadata: the title becomes
 `<title>Title | ColoLabs</title>` and `og:title`, and the `Summary` (plain text,
 cut at about 160 characters) becomes the meta description and `og:description`.

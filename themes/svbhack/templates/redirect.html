@@ -1,0 +1,21 @@
+{#- Redirect stub for a moved URL; written by plugins/redirects.py. -#}
+{% set target = SITEURL ~ '/' ~ redirect_to %}
+<!DOCTYPE html>
+<html lang="{{ DEFAULT_LANG }}">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting… | {{ SITENAME }}</title>
+  <meta name="robots" content="{% if PREVIEW %}noindex, nofollow, noarchive{% else %}noindex{% endif %}">
+  <link rel="canonical" href="{{ target|e }}">
+  <meta http-equiv="refresh" content="0; url={{ target|e }}">
+  <script>window.location.replace({{ target|tojson }});</script>
+</head>
+<body>
+  {% if PREVIEW %}
+  <div role="status" class="preview-banner">
+    Preview — unpublished review copy. Commit: <code>{{ PREVIEW_COMMIT|e }}</code>
+  </div>
+  {% endif %}
+  <p>This page has moved to <a href="{{ target|e }}">{{ target|e }}</a>.</p>
+</body>
+</html>

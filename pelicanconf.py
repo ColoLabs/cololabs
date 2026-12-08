@@ -78,7 +78,8 @@ SEO_AUTHOR_SAME_AS = (
 )
 
 # sitemap.xml (pelican-sitemap namespace plugin, pinned in requirements.txt)
-PLUGINS = ['pelican.plugins.sitemap']
+PLUGIN_PATHS = ['plugins']
+PLUGINS = ['pelican.plugins.sitemap', 'redirects']
 SITEMAP = {
     'format': 'xml',
     'exclude': [r'^tag/', r'^author/', r'^tags\.html$', r'^authors\.html$', r'^categories\.html$'],
@@ -90,6 +91,16 @@ SITEMAP = {
 # in their <head>, so omit translation links from the sitemap.
 from pelican.plugins.sitemap import sitemap as _sitemap  # noqa: E402
 _sitemap.XML_TRANSLATION = ''
+
+# Moved URLs: old output path -> new output path, both relative to SITEURL.
+# plugins/redirects.py writes a noindex meta-refresh stub at each old path
+# (GitHub Pages cannot send real 301s). See docs/publishing.md.
+REDIRECTS = {
+    'content/articles/decidir-sobre-lo-que-creemos.html': 'decidir-sobre-lo-que-creemos.html',
+}
+# Keep the stubs out of sitemap.xml (the plugin lists every written HTML file).
+import re  # noqa: E402
+SITEMAP['exclude'] += [r'^' + re.escape(old) + r'$' for old in REDIRECTS]
 
 # Uncomment following line if you want document-relative URLs when developing
 # RELATIVE_URLS = True
