@@ -1,12 +1,34 @@
 {% extends "base.html" %}
+{% set languages = [('en', 'English'), ('es', 'Español')] %}
+{% set versions = [article] + article.translations %}
+
+{% block html_lang %}{{ article.lang }}{% endblock %}
+
 {% block head %}
 <meta name="keywords" content="{{ article.tags|join(', ')  }}">
+{% if article.translations %}
+{% for version in versions %}
+<link rel="alternate" hreflang="{{ version.lang }}" href="{{ SITEURL }}/{{ version.url }}">
+{% endfor %}
+{% endif %}
 {% endblock %}
 
 {% block title %}&ndash; {{ article.title }}{% endblock %}
 
 {% block content %}
 <article>
+  <nav class="article-languages" aria-label="{{ 'Idioma del artículo' if article.lang == 'es' else 'Article language' }}">
+    {% for code, label in languages %}
+    {% set version = versions|selectattr('lang', 'equalto', code)|first %}
+    {% if article.lang == code %}
+    <span lang="{{ code }}" aria-current="page">{{ label }}</span>
+    {% elif version is defined %}
+    <a lang="{{ code }}" hreflang="{{ code }}" href="{{ SITEURL }}/{{ version.url }}">{{ label }}</a>
+    {% else %}
+    <span class="language-unavailable"><span lang="{{ code }}">{{ label }}</span><span class="language-status"> ({{ 'no disponible' if article.lang == 'es' else 'unavailable' }})</span></span>
+    {% endif %}
+    {% endfor %}
+  </nav>
   <div class="article_title">
     <h1><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h1>
   </div>
