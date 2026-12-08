@@ -3,6 +3,9 @@ Date: 2026-08-03 10:20
 Category: Random
 Tags: Community,
 Slug: archive-81-community-housing
+Lang: es
+URL: archive-81-community-housing.html
+Save_as: archive-81-community-housing.html
 Authors: Hernan J. Larrea
 Summary: Lo que comienza como una curiosidad sobre un edificio ficticio de Nueva York deriva en una exploración de la vivienda colectiva, El Hogar Obrero y la memoria que queda atrapada entre paredes.
 

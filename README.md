@@ -16,6 +16,15 @@ Articles, theme and page changes use the same flow. See the
 [complete procedure](docs/publishing.md) for the two-remotes setup, local preview,
 review and releases, and [AI contributor instructions](docs/openclaw-editorial.md).
 
+## Article languages
+
+Set `Lang: en` for English or `Lang: es` for Spanish. To publish both versions,
+use two Markdown files with the same `Slug` and submit them in one preview PR.
+English represents bilingual posts in listings. Single-language posts appear
+in their available language. The article selector links the available versions
+and grays out the missing one. See the [publishing guide](docs/publishing.md)
+for URL conventions and existing Spanish posts.
+
 ## Local build
 
 ```sh

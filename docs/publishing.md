@@ -62,6 +62,19 @@ Edit content, theme files, or other requested site files. For articles, use ordi
 Pelican metadata (Title, Date, Slug, Summary); no special draft status is needed.
 Use a stable slug such as `my-article`, and put assets under `content/images/`.
 
+For an English or Spanish article, set `Lang: en` or `Lang: es`. For a bilingual
+article, add a Markdown file for each version with the same `Slug`, its own
+`Lang`, and a title, summary, and body in that language. Submit both files in
+one preview PR. Listings show English when both versions are published, or the
+available language for a single-language post. The article selector links the
+available versions automatically.
+
+New English and Spanish articles use `<slug>.html` and `<slug>-es.html`
+respectively. Two older Spanish articles keep their published URLs through
+`URL` and `Save_as`. If you translate either one into English, keep the shared
+slug and set both `URL` and `Save_as` on the English file to `<slug>-en.html` so
+the Spanish page keeps its original address.
+
 To review locally:
 
 ```sh
