@@ -1,5 +1,11 @@
 {% extends "base.html" %}
-{% block title %}&ndash; {{ page.title }}{% endblock %}
+{% import "modules/seo.html" as seo with context %}
+{% set seo_description = page.summary|striptags|truncate(160, False, '…', 0) if page.summary else '' %}
+{% block title %}{{ page.title|striptags|e }} | {{ SITENAME }}{% endblock %}
+{% block meta_description %}{{ (seo_description or SITE_DESCRIPTION)|e }}{% endblock %}
+{% block canonical_url %}{{ SITEURL }}/{{ page.url }}{% endblock %}
+{% block og_title %}{{ page.title|striptags|e }}{% endblock %}
+{% block og_image %}{{ seo.og_image(page) }}{% endblock %}
 
 {% block content %}
 <article>

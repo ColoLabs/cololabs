@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% block title %}{% if articles_page.number > 1 %}Page {{ articles_page.number }} | {% endif %}{{ SITENAME }}{% endblock %}
 {% block content %}
 {% for article in articles_page.object_list %}
 <article>

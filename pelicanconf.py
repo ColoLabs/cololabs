@@ -1,5 +1,8 @@
 AUTHOR = 'Hernan J. Larrea'
-SITENAME = ''
+# Used in <title>, feeds and social metadata. The sidebar heading stays hidden
+# (the logo already shows the name); set SHOW_SITENAME_IN_SIDEBAR = True to show it.
+SITENAME = 'ColoLabs'
+SHOW_SITENAME_IN_SIDEBAR = False
 SITEURL = ""
 
 I18N_TEMPLATES_LANG = "en"
@@ -54,6 +57,39 @@ SOCIAL = (
 )
 
 DEFAULT_PAGINATION = 10
+
+# SEO and social previews (see themes/svbhack/templates/modules/seo.html)
+SITE_DESCRIPTION = 'Posts and writings by Hernan J. Larrea'
+SEO_OG_LOCALES = {'en': 'en_US', 'es': 'es_AR'}
+# Fallback og:image when an article/page has no "Image:" metadata. Paths are
+# relative to SITEURL. Ideally replace with a 1200x630 ColoLabs image.
+SEO_DEFAULT_IMAGE = {
+    'path': 'images/larrea.png',
+    'width': 555,
+    'height': 568,
+    'alt': 'Hernan J. Larrea logo',
+}
+SEO_PUBLISHER_LOGO = 'images/darkLogo.png'
+SEO_AUTHOR_PAGE = 'pages/about.html'
+SEO_AUTHOR_SAME_AS = (
+    'https://larrea.com.ar',
+    'https://github.com/hjlarrea',
+    'https://linkedin.com/in/hjlarrea',
+)
+
+# sitemap.xml (pelican-sitemap namespace plugin, pinned in requirements.txt)
+PLUGINS = ['pelican.plugins.sitemap']
+SITEMAP = {
+    'format': 'xml',
+    'exclude': [r'^tag/', r'^author/', r'^tags\.html$', r'^authors\.html$', r'^categories\.html$'],
+    'priorities': {'articles': 0.8, 'indexes': 0.5, 'pages': 0.5},
+    'changefreqs': {'articles': 'monthly', 'indexes': 'weekly', 'pages': 'monthly'},
+}
+# pelican-sitemap 1.2.2 emits hreflang links with an invalid "ref" attribute and
+# without the self-reference Google requires. Articles already declare hreflang
+# in their <head>, so omit translation links from the sitemap.
+from pelican.plugins.sitemap import sitemap as _sitemap  # noqa: E402
+_sitemap.XML_TRANSLATION = ''
 
 # Uncomment following line if you want document-relative URLs when developing
 # RELATIVE_URLS = True

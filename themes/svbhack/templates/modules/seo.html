@@ -1,0 +1,32 @@
+{#- SEO helpers. Import with: {% import "modules/seo.html" as seo with context %} -#}
+
+{#- Absolute URL of the social preview image: optional "Image:" metadata
+    (site-relative path such as images/foo.png, or an absolute URL), else the
+    site default from SEO_DEFAULT_IMAGE. -#}
+{% macro image_url(obj=None) -%}
+{%- if obj and obj.image -%}
+{%- if obj.image.startswith('http://') or obj.image.startswith('https://') -%}
+{{ obj.image }}
+{%- else -%}
+{{ SITEURL }}/{{ obj.image.lstrip('/') }}
+{%- endif -%}
+{%- else -%}
+{{ SITEURL }}/{{ SEO_DEFAULT_IMAGE.path }}
+{%- endif -%}
+{%- endmacro %}
+
+{#- Open Graph image tags plus the matching Twitter/X card type. Article images
+    set via "Image:" should be at least 1200x627 and use the large card; the
+    small site default uses the compact "summary" card. -#}
+{% macro og_image(obj=None) -%}
+<meta property="og:image" content="{{ image_url(obj)|e }}">
+{% if obj and obj.image %}
+<meta property="og:image:alt" content="{{ (obj.image_alt or obj.title|striptags)|e }}">
+<meta name="twitter:card" content="summary_large_image">
+{% else %}
+<meta property="og:image:width" content="{{ SEO_DEFAULT_IMAGE.width }}">
+<meta property="og:image:height" content="{{ SEO_DEFAULT_IMAGE.height }}">
+<meta property="og:image:alt" content="{{ SEO_DEFAULT_IMAGE.alt|e }}">
+<meta name="twitter:card" content="summary">
+{% endif %}
+{%- endmacro %}

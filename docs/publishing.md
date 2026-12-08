@@ -75,6 +75,20 @@ respectively. Two older Spanish articles keep their published URLs through
 slug and set both `URL` and `Save_as` on the English file to `<slug>-en.html` so
 the Spanish page keeps its original address.
 
+Search and social previews come from the article metadata: the title becomes
+`<title>Title | ColoLabs</title>` and `og:title`, and the `Summary` (plain text,
+cut at about 160 characters) becomes the meta description and `og:description`.
+Keep summaries concise. Optionally add a social preview image:
+
+```text
+Image: images/my-article-cover.png
+Image_alt: Short description of the image
+```
+
+Use at least 1200x627 pixels (LinkedIn/X large card). Without `Image`, pages use
+the site default `SEO_DEFAULT_IMAGE` from `pelicanconf.py` with a compact card.
+The build also writes `sitemap.xml` (pelican-sitemap plugin).
+
 To review locally:
 
 ```sh
