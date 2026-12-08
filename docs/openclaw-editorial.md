@@ -8,6 +8,10 @@ scoped only to that repository. Do not use the owner's credentials.
 2. Create a descriptive branch with `git switch -c BRANCH`. No name prefix is required.
 3. Make only the changes requested. For articles, verify claims and sources; flag
    uncertainty and never invent quotes, references or the author's experiences.
+   Set `Lang: en` or `Lang: es` to match the article. If both versions are
+   requested, use two files with the same `Slug`, localize the title, summary
+   and body, and include both files in one PR. Keep existing article URLs
+   following the conventions in the publishing guide.
 4. Install requirements if needed, then build using `make preview PELICAN=.venv/bin/pelican`
    and run `python3 scripts/check_build.py output preview`. For localhost rendering,
    prefix the build with `PREVIEW_SITEURL=http://localhost:8000`.
@@ -15,6 +19,9 @@ scoped only to that repository. Do not use the owner's credentials.
    `gh pr create --repo ColoLabs/cololabs-preview --base main --fill`.
 6. Wait for deployment, check the banner and /preview.json identify your change,
    and report the PR URL, preview URL, commit SHA and any review concerns.
+   For bilingual articles, include both preview URLs and verify the selector
+   links between them. For single-language articles, check that the missing
+   option is grayed out.
 7. Apply feedback on the same branch and push updates; the PR preview rebuilds.
 8. Stop at the human review handoff. Do not merge, push to production, deploy
    production, or change permissions/DNS unless explicitly instructed by the owner.
