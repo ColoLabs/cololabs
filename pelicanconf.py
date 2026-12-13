@@ -58,6 +58,11 @@ SOCIAL = (
 
 DEFAULT_PAGINATION = 10
 
+# Categories kept off the home page (index.html and its pagination). They still
+# have their category page and appear in archives, tags, feeds and the sitemap.
+# Names must match the "Category:" metadata exactly. See plugins/home_exclusions.py.
+HOME_EXCLUDED_CATEGORIES = ['Random']
+
 # SEO and social previews (see themes/svbhack/templates/modules/seo.html)
 SITE_DESCRIPTION = 'Posts and writings by Hernan J. Larrea'
 SEO_OG_LOCALES = {'en': 'en_US', 'es': 'es_AR'}
@@ -79,7 +84,7 @@ SEO_AUTHOR_SAME_AS = (
 
 # sitemap.xml (pelican-sitemap namespace plugin, pinned in requirements.txt)
 PLUGIN_PATHS = ['plugins']
-PLUGINS = ['pelican.plugins.sitemap', 'redirects']
+PLUGINS = ['pelican.plugins.sitemap', 'redirects', 'home_exclusions']
 SITEMAP = {
     'format': 'xml',
     'exclude': [r'^tag/', r'^author/', r'^tags\.html$', r'^authors\.html$', r'^categories\.html$'],

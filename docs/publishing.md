@@ -75,6 +75,16 @@ respectively. Two older Spanish articles keep their published URLs through
 slug and set both `URL` and `Save_as` on the English file to `<slug>-en.html` so
 the Spanish page keeps its original address.
 
+Articles in a category listed in `HOME_EXCLUDED_CATEGORIES` (`pelicanconf.py`,
+currently `['Random']`) don't appear on the home page or its pagination
+(`index2.html`, ...). `plugins/home_exclusions.py` filters them out before
+Pelican paginates the home, so page counts and Older/Newer links stay correct.
+They still appear on their category page, archives, tags, the sitemap and the
+production feeds (`feeds/all.atom.xml` and the category feed), and the article
+URL doesn't change. Names must match `Category:` exactly. A name that matches no
+category produces a build warning. `scripts/check_build.py` fails CI if an
+excluded category's article is listed on the home page.
+
 To change a published URL, keep the old address working: set the new `Slug`
 (and `URL`/`Save_as` if used) and add `'old/path.html': 'new-path.html'` to
 `REDIRECTS` in `pelicanconf.py`. `plugins/redirects.py` then writes a stub at

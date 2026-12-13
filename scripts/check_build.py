@@ -1,12 +1,33 @@
 """Check the domain and indexing boundaries of an actual Pelican build."""
+import re
 import sys
 from pathlib import Path
+
+ARTICLE_LINK = re.compile(r'<h1><a href="([^"]+)"')
+
+
+def check_home_exclusions(root):
+    """HOME_EXCLUDED_CATEGORIES stay off index*.html but keep their category page."""
+    from pelican.settings import read_settings
+    from pelican.urlwrappers import Category
+
+    settings = read_settings(str(Path(__file__).resolve().parent.parent / 'pelicanconf.py'))
+    home = ''.join(p.read_text() for p in root.glob('index*.html'))
+    for name in settings.get('HOME_EXCLUDED_CATEGORIES') or ():
+        page = root / Category(name, settings).save_as
+        if not page.is_file():
+            continue  # no articles in that category right now
+        links = set(ARTICLE_LINK.findall(page.read_text()))
+        assert links, f'Category page lists no articles: {page}'
+        shown = sorted(link for link in links if f'<h1><a href="{link}"' in home)
+        assert not shown, f'{name!r} articles on the home page: {shown}'
 
 
 def check(directory, mode):
     root = Path(directory)
     index = (root / 'index.html').read_text()
     assert (root / 'theme/css/style.css').is_file(), 'Missing theme assets'
+    check_home_exclusions(root)
     if mode == 'preview':
         assert not (root / 'CNAME').exists(), 'Production CNAME leaked into preview'
         assert not (root / 'feeds').exists(), 'Feeds must not be generated in preview'
